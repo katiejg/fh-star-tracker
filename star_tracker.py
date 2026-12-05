@@ -33,24 +33,28 @@ def set_img_quality(qlty = 90, compression = 1): # default values from PiCamera2
     picam2.options["quality"] = qlty
     picam2.options["compression_level"] = compression
 
-def capture_jpeg(fname, request):
+def to_jpeg(fname, req):
     """Save photo as jpeg/jpg"""
-    metadata = request.get_metadata()
-    img = request.make_image("main")
+    meta = req.get_metadata()
+    img = req.make_image("main")
     img_path = filepath + "photos/" + fname + ".jpg"
-    picam2.helpers.save(img, metadata, img_path)
+    picam2.helpers.save(img, meta, img_path)
     print("JPG Image Successfully Captured")
 
+def to_dng(fname, req):
+    """Save raw photo as DNG"""
+    dng_path = filepath + "photos/" + fname + ".dng"
+    req.save_dng(dng_path)
+    # req.save("raw", filepath + "photos/" + fname + "_v2")
+    print("DNG Image Successfully Captured")
+
 # Capture image as numpy array saved as pickle
-def capture_pkl(fname, request):
-    """Save photo as numpy array in txt file"""
-    raw_buf = request.make_array("raw")
-    # w, h = picam2.camera_configuration()["raw"]["size"] # should be (4056, 3040)
-    # if raw_buf.dtype == np.uint8:
-    #     raw_buf = raw_buf.view(np.uint16)
-    # assert raw_buf.dtype == np.uint16
-    # bayer = np.ascontiguousarray(raw_buf[:, :w]) # (3040, 4056), uint16, 12-bit values
-    # print(f"Array shape: {bayer.shape}")
+def to_pkl(fname, req):
+    """Save photo as numpy array in pickle"""
+    raw_buf = req.make_array("raw")
+    print(f"Array shape: {raw_buf.shape}")
+    print("Printing truncated numpy array...")
+    print(raw_buf)
     pickle_path = filepath + "photos/" + fname + ".pkl"
     with open(pickle_path, 'wb') as file:
         pickle.dump(raw_buf, file, -1) # Pickle the list using the highest protocol available.
@@ -77,8 +81,7 @@ ctrls = {
 }
 
 camera_config = picam2.create_still_configuration(
-        # To request packed, use 'SRGGB12P' instead of
-        raw={'format': 'SRGGB12', 'size': (4056, 3040)}
+        raw={'unpacked': 'SRGGB12', 'size': (4056, 3040)}
 )
 picam2.configure(camera_config)
 print("Camera configured:")
@@ -98,8 +101,8 @@ try:
         # TODO: get fractional seconds
         curr = datetime.now().strftime("%Y-%m-%d %H%M%S")   # Grab datetime for file naming
         request = picam2.capture_request()
-        capture_jpeg(str(curr), request)    # Capture image as jpg
-        capture_pkl(str(curr), request)     # Capture image as pickle
+        to_jpeg(str(curr), request)    # Capture image as jpg
+        to_pkl(str(curr), request)
         request.release()
         time.sleep(exposure_s) # Interval
 except KeyboardInterrupt:

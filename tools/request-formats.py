@@ -84,7 +84,6 @@ def to_pkl(fname, req):
         pickle.dump(raw_buf, file, -1) # Pickle the list using the highest protocol available.
     print("Numpy Array Successfully Captured as Pickle")
 
-
 # ============================================================
 # CONFIGURATION
 # ============================================================
