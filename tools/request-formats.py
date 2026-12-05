@@ -83,10 +83,15 @@ def to_pkl(fname, req):
     print("Numpy Array Successfully Captured as Pickle")
 
 
-# Configure camera + preview
-camera_config = picam2.create_preview_configuration()
+# ============================================================
+# CONFIGURATION
+# ============================================================
+camera_config = picam2.create_still_configuration(
+        raw={'unpacked': 'SRGGB12', 'size': (4056, 3040)}
+)
+
 picam2.configure(camera_config)
-picam2.start_preview(Preview.QTGL)
+# picam2.start_preview(Preview.QTGL)
 set_img_quality(95, 0) # highest quality, no compression
 
 # Start camera
@@ -96,7 +101,8 @@ try:
     curr = datetime.now().strftime("%Y-%m-%d %H%M%S")   # Grab datetime for file naming
     request = picam2.capture_request()
     to_jpeg(str(curr), request)    # Capture image as jpg
-    to_pkl(str(curr), request)
+    # to_pkl(str(curr), request)
+    to_np(str(curr), request)
     to_dng(str(curr), request)
     request.release()
 except KeyboardInterrupt:
