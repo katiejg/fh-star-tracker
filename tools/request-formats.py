@@ -59,7 +59,7 @@ def to_dng(fname, req):
     """Save raw photo as DNG"""
     dng_path = filepath + "photos/" + fname + ".dng"
     req.save_dng(dng_path)
-    req.save(filepath + "photos/" + fname + "_v2.dng")
+    req.save("raw", filepath + "photos/" + fname + "_v2")
     print("DNG Image Successfully Captured")
 
 # Capture image as numpy array saved to text
