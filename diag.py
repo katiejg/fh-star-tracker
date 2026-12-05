@@ -45,9 +45,9 @@ THROTTLE_FLAGS = {
 }
 
 def read_rom():
-    name_file=device_folder+'/name'
-    f = open(name_file,'r')
-    return f.readline()
+    name_file = Path(device_folder) / "name"
+    with name_file.open("r", encoding="utf-8") as f:
+        return f.readline().strip()
 
 def read_temp_raw():
     f = open(device_file, 'r')

@@ -7,10 +7,11 @@
 ## 
 
 ## Features to Add
-- Write a horrible calculation line for us to test load
 - Enable arguments for `star_tracker.py`
   - exposure time
   - bool for preview window
 
 ## Bugs To Fix
+- pkl is empty... for star_tracker
+- main diagnostic script only reading from one temperature sensor
 - `image-formats.py` -> Syntax Error on line 85, expected 'except' or 'finally' block
