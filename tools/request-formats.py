@@ -44,7 +44,7 @@ def to_jpeg(fname, req):
     meta = req.get_metadata()
     img = req.make_image("main")
     img_path = filepath + "photos/" + fname + ".jpg"
-    picam2.helpers.save(img, metadata, img_path)
+    picam2.helpers.save(img, meta, img_path)
     print("JPG Image Successfully Captured")
 
 def to_png(fname, req):
@@ -52,7 +52,7 @@ def to_png(fname, req):
     meta = req.get_metadata()
     img = req.make_image("main")
     img_path = filepath + "photos/" + fname + ".png"
-    picam2.helpers.save(img, metadata, img_path)
+    picam2.helpers.save(img, meta, img_path)
     print("PNG Image Successfully Captured")
 
 def to_dng(fname, req):
