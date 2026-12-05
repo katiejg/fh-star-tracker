@@ -100,6 +100,8 @@ try:
     picam2.start()
     time.sleep(5) # Preview delay
     curr = datetime.now().strftime("%Y-%m-%d %H%M%S")   # Grab datetime for file naming
+    cam_stride = picam2.stream_configuration("raw")["stride"]
+    print(f"Raw stride: {cam_stride}")
     request = picam2.capture_request()
     to_jpeg(str(curr), request)    # Capture image as jpg
     # to_pkl(str(curr), request)
