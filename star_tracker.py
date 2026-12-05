@@ -53,7 +53,7 @@ def capture_pkl(fname, request):
     pickle_path = filepath + "photos/" + fname + ".pkl"
     with open(pickle_path, 'wb') as file:
         # pickle.dump(img_array, pickle_path) # Pickle with protocol 0
-        pickle.dump(img_array, file, -1) # Pickle the list using the highest protocol available.
+        pickle.dump(bayer, file, -1) # Pickle the list using the highest protocol available.
     print("Numpy Array Successfully Captured as Pickle")
     # TODO: Convert numpy array to jpeg to ensure they are the same photo
 

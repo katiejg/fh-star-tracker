@@ -15,7 +15,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
-folderpath = '/home/farhorizons/Desktop/rpicam-tests/'
+folderpath = '/home/farhorizons/Desktop/fh-star-tracker/'
 
 # These tow lines mount the device:
 os.system('modprobe w1-gpio')

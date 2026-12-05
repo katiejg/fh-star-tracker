@@ -4,6 +4,9 @@
 # Modified from:
 # https://www.waveshare.com/wiki/Raspberry_Pi_Tutorial_Series:_1-Wire_DS18B20_Sensor
 # ===============================
+#
+# Be sure to enable 1-Wire interface in configuration of Raspberry Pi!
+#
 """Raspberry Pi 5 diagnostic monitor: temperature, voltages, throttle state.
 """
 import os
@@ -131,6 +134,6 @@ with open(filepath, "w") as f:
         throttle = read_throttle_state()
         rom = read_rom()
         temp_c, temp_f = read_temp()
-        f.write(f"{timestamp},{temp:.2f},{core:.2f},{ext5v:.2f},{throttle},{rom},{temp_c:.3f},{temp_f:.3f}\n")
+        f.write(f"{timestamp},{temp:.2f},{core:.2f},{ext5v:.2f},{throttle},{rom},{temp_c:.2f},{temp_f:.2f}\n")
         f.flush()
         time.sleep(2)  # log every 2 seconds
