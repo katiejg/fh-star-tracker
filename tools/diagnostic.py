@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
+#
 # ===============================
 # CLAUDE-GENERATED CODE
 # In addition to modifications to:
 # https://www.waveshare.com/wiki/Raspberry_Pi_Tutorial_Series:_1-Wire_DS18B20_Sensor
 # ===============================
+#
 """Raspberry Pi 5 diagnostic monitor: temperature, voltages, throttle state.
 """
 import os

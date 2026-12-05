@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=Diagnostic
+Exec=xterm -hold -e '/usr/bin/python3 /home/farhorizons/diag.py'
