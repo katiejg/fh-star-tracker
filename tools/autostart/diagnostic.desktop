@@ -1,4 +1,4 @@
 [Desktop Entry]
 Type=Application
 Name=Diagnostic
-Exec=xterm -hold -e '/usr/bin/python3 /home/farhorizons/Desktop/diag.py'
+Exec=xterm -hold -e '/usr/bin/python3 /home/farhorizons/Desktop/fh-star-tracker/diag.py'

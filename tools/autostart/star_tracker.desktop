@@ -1,4 +1,4 @@
 [Desktop Entry]
 Type=Application
 Name=StarTracker
-Exec=xterm -hold -e '/usr/bin/python3 /home/farhorizons/Desktop/star_tracker.py'
+Exec=xterm -hold -e '/usr/bin/python3 /home/farhorizons/Desktop/fh-star-tracker/star_tracker.py'
