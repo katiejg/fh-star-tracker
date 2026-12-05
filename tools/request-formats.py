@@ -75,12 +75,13 @@ def to_np(fname, req):
 # Capture image as numpy array saved as pickle
 def to_pkl(fname, req):
     """Save photo as numpy array in pickle"""
-    img_array = req.make_array("raw")
-    # print("Printing truncated numpy array...")
-    # print(img_array)
+    raw_buf = req.make_array("raw")
+    print(f"Array shape: {raw_buf.shape}")
+    print("Printing truncated numpy array...")
+    print(raw_buf)
     pickle_path = filepath + "photos/" + fname + ".pkl"
     with open(pickle_path, 'wb') as file:
-        pickle.dump(img_array, file, -1) # Pickle the list using the highest protocol available.
+        pickle.dump(raw_buf, file, -1) # Pickle the list using the highest protocol available.
     print("Numpy Array Successfully Captured as Pickle")
 
 
@@ -104,7 +105,7 @@ try:
     print(f"Raw stride: {cam_stride}")
     request = picam2.capture_request()
     to_jpeg(str(curr), request)    # Capture image as jpg
-    # to_pkl(str(curr), request)
+    to_pkl(str(curr), request)
     to_np(str(curr), request)
     to_dng(str(curr), request)
     request.release()
