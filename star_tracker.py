@@ -45,17 +45,16 @@ def capture_jpeg(fname, request):
 def capture_pkl(fname, request):
     """Save photo as numpy array in txt file"""
     raw_buf = request.make_array("raw")
-    w, h = picam2.camera_configuration()["raw"]["size"] # should be (4056, 3040)
-    if raw_buf.dtype == np.uint8:
-        raw_buf = raw_buf.view(np.uint16)
-    bayer = np.ascontiguousarray(raw_buf[:h, :w]) # (3040, 4056), uint16, 12-bit values
-    print(f"Array shape: {bayer.shape}")
-    pickle_path = filepath + "photos/" + fname + ".pkl"
+    # w, h = picam2.camera_configuration()["raw"]["size"] # should be (4056, 3040)
+    # if raw_buf.dtype == np.uint8:
+    #     raw_buf = raw_buf.view(np.uint16)
+    # assert raw_buf.dtype == np.uint16
+    # bayer = np.ascontiguousarray(raw_buf[:, :w]) # (3040, 4056), uint16, 12-bit values
+    # print(f"Array shape: {bayer.shape}")
+    # pickle_path = filepath + "photos/" + fname + ".pkl"
     with open(pickle_path, 'wb') as file:
-        # pickle.dump(img_array, pickle_path) # Pickle with protocol 0
-        pickle.dump(bayer, file, -1) # Pickle the list using the highest protocol available.
+        pickle.dump(raw_buf, file, -1) # Pickle the list using the highest protocol available.
     print("Numpy Array Successfully Captured as Pickle")
-    # TODO: Convert numpy array to jpeg to ensure they are the same photo
 
 # ============================================================
 # CONFIGURATION
@@ -84,6 +83,7 @@ camera_config = picam2.create_still_configuration(
 picam2.configure(camera_config)
 print("Camera configured:")
 print(picam2.camera_configuration()['raw'])
+# SBGGR16, (4056, 3040), stride = 8128
 set_img_quality(95, 0) # highest quality, no compression
 picam2.set_controls(ctrls);
 

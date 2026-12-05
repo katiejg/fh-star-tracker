@@ -13,5 +13,6 @@
 
 ## Bugs To Fix
 - pkl is empty... for star_tracker
-- main diagnostic script only reading from one temperature sensor
+- main diagnostic script only reading from one temperature sensor -> support two sensors
+- new line in CSV after ROM for diag, messing with data formatting
 - `image-formats.py` -> Syntax Error on line 85, expected 'except' or 'finally' block
