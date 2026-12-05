@@ -51,7 +51,7 @@ def capture_pkl(fname, request):
     # assert raw_buf.dtype == np.uint16
     # bayer = np.ascontiguousarray(raw_buf[:, :w]) # (3040, 4056), uint16, 12-bit values
     # print(f"Array shape: {bayer.shape}")
-    # pickle_path = filepath + "photos/" + fname + ".pkl"
+    pickle_path = filepath + "photos/" + fname + ".pkl"
     with open(pickle_path, 'wb') as file:
         pickle.dump(raw_buf, file, -1) # Pickle the list using the highest protocol available.
     print("Numpy Array Successfully Captured as Pickle")
