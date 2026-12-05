@@ -66,6 +66,7 @@ def to_dng(fname, req):
 def to_np(fname, req):
     """Save photo as numpy array in txt file"""
     raw_buf = req.make_array("raw")
+    print(f"Array shape: {raw_buf.shape}")
     print("Printing truncated numpy array...")
     print(raw_buf)
     txtfile_path = filepath + "photos/" + fname + ".txt"
