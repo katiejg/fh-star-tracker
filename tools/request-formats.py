@@ -59,7 +59,7 @@ def to_dng(fname, req):
     """Save raw photo as DNG"""
     dng_path = filepath + "photos/" + fname + ".dng"
     req.save_dng(dng_path)
-    req.save("raw", filepath + "photos/" + fname + "_v2")
+    # req.save("raw", filepath + "photos/" + fname + "_v2")
     print("DNG Image Successfully Captured")
 
 # Capture image as numpy array saved to text
@@ -84,13 +84,15 @@ def to_pkl(fname, req):
 
 
 # Configure camera + preview
-# preview_qtgl() # Comment to turn off preview
+camera_config = picam2.create_preview_configuration()
+picam2.configure(camera_config)
+picam2.start_preview(Preview.QTGL)
 set_img_quality(95, 0) # highest quality, no compression
 
 # Start camera
 try:
     picam2.start()
-    time.sleep(1) # Preview delay
+    time.sleep(5) # Preview delay
     curr = datetime.now().strftime("%Y-%m-%d %H%M%S")   # Grab datetime for file naming
     request = picam2.capture_request()
     to_jpeg(str(curr), request)    # Capture image as jpg
