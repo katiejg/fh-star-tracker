@@ -162,6 +162,7 @@ try:
         to_pkl(str(datetime.now().strftime("%Y-%m-%d %H%M%S")) + "_1-1", request)
         request.release()
 
+        picam2.set_controls(ctrls_1_30);
         time.sleep(4) # Interval in seconds
 except KeyboardInterrupt:
     pass
