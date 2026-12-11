@@ -111,6 +111,7 @@ try:
 
         # 1/30 Second Exposure
         picam2.set_controls(ctrls_1_30);
+        time.sleep(1) # Interval in seconds
         request = picam2.capture_request()
         to_jpeg(str(curr) + "_1-30", request)    # Capture image as jpg
         to_pkl(str(curr) + "_1-30", request)
@@ -118,6 +119,7 @@ try:
 
         # 1/10 Second Exposure
         picam2.set_controls(ctrls_1_10);
+        time.sleep(1) # Interval in seconds
         request = picam2.capture_request()
         to_jpeg(str(curr) + "_1-10", request)    # Capture image as jpg
         to_pkl(str(curr) + "_1-10", request)
@@ -125,6 +127,7 @@ try:
 
         # 1/3 Second Exposure
         picam2.set_controls(ctrls_1_3);
+        time.sleep(1) # Interval in seconds
         request = picam2.capture_request()
         to_jpeg(str(curr) + "_1-3", request)    # Capture image as jpg
         to_pkl(str(curr) + "_1-3", request)
@@ -132,6 +135,7 @@ try:
 
         # 1 Second Exposure
         picam2.set_controls(ctrls_1);
+        time.sleep(1) # Interval in seconds
         request = picam2.capture_request()
         to_jpeg(str(curr) + "_1-1", request)    # Capture image as jpg
         to_pkl(str(curr) + "_1-1", request)
