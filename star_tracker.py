@@ -105,8 +105,8 @@ ctrls_1_30 = {
     "NoiseReductionMode": 0, # draft.NoiseReductionModeEnum.Off
     "Sharpness": 0.0,
     # HDR mode is disabled by default
-    "ExposureTime": (1_000_000//30),
-    "FrameDurationLimits": ((1_000_000//30) + 1000, (1_000_000//30) + 1000),
+    "ExposureTime": (100000//3),
+    "FrameDurationLimits": ((100000//3) + 1000, (100000//3) + 1000),
 }
 
 
@@ -118,7 +118,7 @@ print("Camera configured:")
 print(picam2.camera_configuration()['raw'])
 # SBGGR16, (4056, 3040), stride = 8128
 set_img_quality(95, 0) # highest quality, no compression
-picam2.set_controls(ctrls_1);
+picam2.set_controls(ctrls_1_30);
 
 # ============================================================
 # MAIN LOOP
@@ -162,7 +162,7 @@ try:
         to_pkl(str(datetime.now().strftime("%Y-%m-%d %H%M%S")) + "_1-1", request)
         request.release()
 
-        time.sleep(2) # Interval in seconds
+        time.sleep(4) # Interval in seconds
 except KeyboardInterrupt:
     pass
 finally:
