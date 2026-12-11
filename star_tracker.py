@@ -52,9 +52,9 @@ def to_dng(fname, req):
 def to_pkl(fname, req):
     """Save photo as numpy array in pickle"""
     raw_buf = req.make_array("raw")
-    print(f"Array shape: {raw_buf.shape}")
-    print("Printing truncated numpy array...")
-    print(raw_buf)
+    # print(f"Array shape: {raw_buf.shape}")
+    # print("Printing truncated numpy array...")
+    # print(raw_buf)
     pickle_path = filepath + "photos/" + fname + ".pkl"
     with open(pickle_path, 'wb') as file:
         pickle.dump(raw_buf, file, -1) # Pickle the list using the highest protocol available.
@@ -63,22 +63,38 @@ def to_pkl(fname, req):
 # ============================================================
 # CONFIGURATION
 # ============================================================
-
-exposure_s = 1 # 1 second
+# 1 sec, 1/3 , 1/10, 1/30
+exposure_s = (1/10)
 exposure_us = exposure_s * 1_000_000
 # HQ Camera Module does not support autofocus
 # Attempting to set the af control will fail.
-ctrls = {
+ctrls_1 = {
     "AeEnable": False, # no autoexposure
     "AwbEnable": False, # no auto white balance
-    "ExposureTime": exposure_us,
+    "ExposureTime": 1*1_000_000,
     "AnalogueGain": 1.0,
     # max + min time (us) that sensor can take to deliver a frame
-    "FrameDurationLimits": (exposure_us + 1000, exposure_us + 1000),
+    "FrameDurationLimits": (1_000_000 + 1000, 1_000_000 + 1000),
     "NoiseReductionMode": 0, # draft.NoiseReductionModeEnum.Off
     "Sharpness": 0.0,
     # HDR mode is disabled by default
 }
+
+ctrls_1_3 = {
+    "ExposureTime": 1_000_000/3,
+    "FrameDurationLimits": (exposure_us + 1000, exposure_us + 1000),
+}
+
+ctrls_1_10 = {
+    "ExposureTime": (1_000_000/10),
+    "FrameDurationLimits": ((1_000_000/10) + 1000, (1_000_000/10) + 1000),
+}
+
+ctrls_1_30 = {
+    "ExposureTime": (1_000_000/30),
+    "FrameDurationLimits": ((1_000_000/30) + 1000, (1_000_000/30) + 1000),
+}
+
 
 camera_config = picam2.create_still_configuration(
         raw={'unpacked': 'SRGGB12', 'size': (4056, 3040)}
@@ -88,7 +104,7 @@ print("Camera configured:")
 print(picam2.camera_configuration()['raw'])
 # SBGGR16, (4056, 3040), stride = 8128
 set_img_quality(95, 0) # highest quality, no compression
-picam2.set_controls(ctrls);
+picam2.set_controls(ctrls_1);
 
 # ============================================================
 # MAIN LOOP
@@ -98,12 +114,36 @@ picam2.set_controls(ctrls);
 try:
     picam2.start()
     while True:
-        # TODO: get fractional seconds
         curr = datetime.now().strftime("%Y-%m-%d %H%M%S")   # Grab datetime for file naming
+
+        # 1/30 Second Exposure
+        picam2.set_controls(ctrls_1_30);
         request = picam2.capture_request()
-        to_jpeg(str(curr), request)    # Capture image as jpg
-        to_pkl(str(curr), request)
+        to_jpeg(str(curr) + "_1-30", request)    # Capture image as jpg
+        to_pkl(str(curr) + "_1-30", request)
         request.release()
-        time.sleep(exposure_s) # Interval
+
+        # 1/10 Second Exposure
+        picam2.set_controls(ctrls_1_10);
+        request = picam2.capture_request()
+        to_jpeg(str(curr) + "_1-10", request)    # Capture image as jpg
+        to_pkl(str(curr) + "_1-10", request)
+        request.release()
+
+        # 1/3 Second Exposure
+        picam2.set_controls(ctrls_1_3);
+        request = picam2.capture_request()
+        to_jpeg(str(curr) + "_1-3", request)    # Capture image as jpg
+        to_pkl(str(curr) + "_1-3", request)
+        request.release()
+
+        # 1 Second Exposure
+        picam2.set_controls(ctrls_1);
+        request = picam2.capture_request()
+        to_jpeg(str(curr) + "_1-1", request)    # Capture image as jpg
+        to_pkl(str(curr) + "_1-1", request)
+        request.release()
+
+        time.sleep(10) # Interval in seconds
 except KeyboardInterrupt:
     pass
