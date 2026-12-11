@@ -57,8 +57,8 @@ def to_pkl(fname, req):
 # CONFIGURATION
 # ============================================================
 # 1 sec, 1/3 , 1/10, 1/30
-exposure_s = (1/10)
-exposure_us = exposure_s * 1_000_000
+# exposure_s = (1/10)
+# exposure_us = exposure_s * 1_000_000
 # HQ Camera Module does not support autofocus
 # Attempting to set the af control will fail.
 ctrls_1 = {
@@ -97,7 +97,7 @@ print("Camera configured:")
 print(picam2.camera_configuration()['raw'])
 # SBGGR16, (4056, 3040), stride = 8128
 set_img_quality(95, 0) # highest quality, no compression
-picam2.set_controls(ctrls_1);
+picam2.set_controls(ctrls_1_30);
 
 # ============================================================
 # MAIN LOOP
