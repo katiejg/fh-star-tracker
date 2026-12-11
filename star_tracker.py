@@ -41,13 +41,6 @@ def to_jpeg(fname, req):
     picam2.helpers.save(img, meta, img_path)
     print("JPG Image Successfully Captured")
 
-def to_dng(fname, req):
-    """Save raw photo as DNG"""
-    dng_path = filepath + "photos/" + fname + ".dng"
-    req.save_dng(dng_path)
-    # req.save("raw", filepath + "photos/" + fname + "_v2")
-    print("DNG Image Successfully Captured")
-
 # Capture image as numpy array saved as pickle
 def to_pkl(fname, req):
     """Save photo as numpy array in pickle"""
@@ -81,18 +74,18 @@ ctrls_1 = {
 }
 
 ctrls_1_3 = {
-    "ExposureTime": 1_000_000/3,
-    "FrameDurationLimits": (exposure_us + 1000, exposure_us + 1000),
+    "ExposureTime": (1_000_000//3),
+    "FrameDurationLimits": ((1_000_000//3) + 1000, (1_000_000//3) + 1000),
 }
 
 ctrls_1_10 = {
-    "ExposureTime": (1_000_000/10),
-    "FrameDurationLimits": ((1_000_000/10) + 1000, (1_000_000/10) + 1000),
+    "ExposureTime": (1_000_000//10),
+    "FrameDurationLimits": ((1_000_000//10) + 1000, (1_000_000//10) + 1000),
 }
 
 ctrls_1_30 = {
-    "ExposureTime": (1_000_000/30),
-    "FrameDurationLimits": ((1_000_000/30) + 1000, (1_000_000/30) + 1000),
+    "ExposureTime": (1_000_000//30),
+    "FrameDurationLimits": ((1_000_000//30) + 1000, (1_000_000//30) + 1000),
 }
 
 
@@ -147,3 +140,6 @@ try:
         time.sleep(10) # Interval in seconds
 except KeyboardInterrupt:
     pass
+finally:
+    picam2.stop()
+    picam2.close()
