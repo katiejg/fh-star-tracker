@@ -107,38 +107,38 @@ picam2.set_controls(ctrls_1_30);
 try:
     picam2.start()
     while True:
-        curr = datetime.now().strftime("%Y-%m-%d %H%M%S")   # Grab datetime for file naming
+        # curr = datetime.now().strftime("%Y-%m-%d %H%M%S")   # Grab datetime for file naming
 
         # 1/30 Second Exposure
         picam2.set_controls(ctrls_1_30);
         time.sleep(1) # Interval in seconds
         request = picam2.capture_request()
-        to_jpeg(str(curr) + "_1-30", request)    # Capture image as jpg
-        to_pkl(str(curr) + "_1-30", request)
+        to_jpeg(str(datetime.now().strftime("%Y-%m-%d %H%M%S")) + "_1-30", request)    # Capture image as jpg
+        to_pkl(str(datetime.now().strftime("%Y-%m-%d %H%M%S")) + "_1-30", request)
         request.release()
 
         # 1/10 Second Exposure
         picam2.set_controls(ctrls_1_10);
         time.sleep(1) # Interval in seconds
         request = picam2.capture_request()
-        to_jpeg(str(curr) + "_1-10", request)    # Capture image as jpg
-        to_pkl(str(curr) + "_1-10", request)
+        to_jpeg(str(datetime.now().strftime("%Y-%m-%d %H%M%S")) + "_1-10", request)    # Capture image as jpg
+        to_pkl(str(datetime.now().strftime("%Y-%m-%d %H%M%S")) + "_1-10", request)
         request.release()
 
         # 1/3 Second Exposure
         picam2.set_controls(ctrls_1_3);
         time.sleep(1) # Interval in seconds
         request = picam2.capture_request()
-        to_jpeg(str(curr) + "_1-3", request)    # Capture image as jpg
-        to_pkl(str(curr) + "_1-3", request)
+        to_jpeg(str(datetime.now().strftime("%Y-%m-%d %H%M%S")) + "_1-3", request)    # Capture image as jpg
+        to_pkl(str(datetime.now().strftime("%Y-%m-%d %H%M%S")) + "_1-3", request)
         request.release()
 
         # 1 Second Exposure
         picam2.set_controls(ctrls_1);
         time.sleep(1) # Interval in seconds
         request = picam2.capture_request()
-        to_jpeg(str(curr) + "_1-1", request)    # Capture image as jpg
-        to_pkl(str(curr) + "_1-1", request)
+        to_jpeg(str(datetime.now().strftime("%Y-%m-%d %H%M%S")) + "_1-1", request)    # Capture image as jpg
+        to_pkl(str(datetime.now().strftime("%Y-%m-%d %H%M%S")) + "_1-1", request)
         request.release()
 
         time.sleep(10) # Interval in seconds
