@@ -6,6 +6,8 @@
   
 ## 
 
+- look into what stride is...
+
 ## Features to Add
 - Enable arguments for `star_tracker.py`
   - exposure time
