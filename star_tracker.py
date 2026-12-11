@@ -64,26 +64,47 @@ def to_pkl(fname, req):
 ctrls_1 = {
     "AeEnable": False, # no autoexposure
     "AwbEnable": False, # no auto white balance
-    "ExposureTime": 1*1_000_000,
     "AnalogueGain": 1.0,
     # max + min time (us) that sensor can take to deliver a frame
-    "FrameDurationLimits": (1_000_000 + 1000, 1_000_000 + 1000),
     "NoiseReductionMode": 0, # draft.NoiseReductionModeEnum.Off
     "Sharpness": 0.0,
     # HDR mode is disabled by default
+    "ExposureTime": 1*1_000_000,
+    "FrameDurationLimits": (1_000_000 + 1000, 1_000_000 + 1000),
 }
 
 ctrls_1_3 = {
+    "AeEnable": False, # no autoexposure
+    "AwbEnable": False, # no auto white balance
+    "AnalogueGain": 1.0,
+    # max + min time (us) that sensor can take to deliver a frame
+    "NoiseReductionMode": 0, # draft.NoiseReductionModeEnum.Off
+    "Sharpness": 0.0,
+    # HDR mode is disabled by default
     "ExposureTime": (1_000_000//3),
     "FrameDurationLimits": ((1_000_000//3) + 1000, (1_000_000//3) + 1000),
 }
 
 ctrls_1_10 = {
+    "AeEnable": False, # no autoexposure
+    "AwbEnable": False, # no auto white balance
+    "AnalogueGain": 1.0,
+    # max + min time (us) that sensor can take to deliver a frame
+    "NoiseReductionMode": 0, # draft.NoiseReductionModeEnum.Off
+    "Sharpness": 0.0,
+    # HDR mode is disabled by default
     "ExposureTime": (1_000_000//10),
     "FrameDurationLimits": ((1_000_000//10) + 1000, (1_000_000//10) + 1000),
 }
 
 ctrls_1_30 = {
+    "AeEnable": False, # no autoexposure
+    "AwbEnable": False, # no auto white balance
+    "AnalogueGain": 1.0,
+    # max + min time (us) that sensor can take to deliver a frame
+    "NoiseReductionMode": 0, # draft.NoiseReductionModeEnum.Off
+    "Sharpness": 0.0,
+    # HDR mode is disabled by default
     "ExposureTime": (1_000_000//30),
     "FrameDurationLimits": ((1_000_000//30) + 1000, (1_000_000//30) + 1000),
 }
@@ -97,7 +118,7 @@ print("Camera configured:")
 print(picam2.camera_configuration()['raw'])
 # SBGGR16, (4056, 3040), stride = 8128
 set_img_quality(95, 0) # highest quality, no compression
-picam2.set_controls(ctrls_1_30);
+picam2.set_controls(ctrls_1);
 
 # ============================================================
 # MAIN LOOP
